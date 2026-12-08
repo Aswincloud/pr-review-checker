@@ -3,18 +3,18 @@
 # Format: pattern @username1 @username2
 
 # Global ownership - all files require approval from either owner
-* @Aswin-coder @Aswinmcw
+* @Aswin-coder @Aswinmcw @Aswincloud/admins @Aswincloud/codeowners-bypass
 
 # Specific ownership for key directories
-/.github/ @Aswin-coder @Aswinmcw
-/client/ @Aswin-coder @Aswinmcw
-/server/ @Aswin-coder @Aswinmcw
+/.github/ @Aswin-coder @Aswinmcw @Aswincloud/admins @Aswincloud/codeowners-bypass
+/client/ @Aswin-coder @Aswinmcw @Aswincloud/admins @Aswincloud/codeowners-bypass
+/server/ @Aswin-coder @Aswinmcw @Aswincloud/admins @Aswincloud/codeowners-bypass
 
 # Configuration files
-package.json @Aswin-coder @Aswinmcw
-*.md @Aswin-coder @Aswinmcw
-*.json @Aswin-coder @Aswinmcw
+package.json @Aswin-coder @Aswinmcw @Aswincloud/admins @Aswincloud/codeowners-bypass
+*.md @Aswin-coder @Aswinmcw @Aswincloud/admins @Aswincloud/codeowners-bypass
+*.json @Aswin-coder @Aswinmcw @Aswincloud/admins @Aswincloud/codeowners-bypass
 
 # Documentation
-README.md @Aswin-coder @Aswinmcw
-CODE_STYLE.md @Aswin-coder @Aswinmcw 
+README.md @Aswin-coder @Aswinmcw @Aswincloud/admins @Aswincloud/codeowners-bypass
+CODE_STYLE.md @Aswin-coder @Aswinmcw @Aswincloud/admins @Aswincloud/codeowners-bypass
