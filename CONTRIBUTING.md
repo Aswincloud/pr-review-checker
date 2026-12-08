@@ -16,7 +16,7 @@ Thank you for your interest in contributing to PR Approval Finder! We welcome co
 ### Prerequisites
 
 ```bash
-Node.js >= 18.0.0
+Node.js >= 20.0.0
 npm >= 8.0.0
 Git
 ```

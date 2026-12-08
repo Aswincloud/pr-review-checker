@@ -9,7 +9,7 @@ on:
                            # "all-checks-complete" gate is satisfied on the queued commit
 
 env:
-  NODE_VERSION_MATRIX: '[18.x, 20.x, 22.x]'
+  NODE_VERSION_MATRIX: '[20.x, 22.x]'
 
 jobs:
   # Basic quality checks
@@ -20,10 +20,10 @@ jobs:
     - name: Checkout code
       uses: actions/checkout@v7
     
-    - name: Use Node.js 18.x
+    - name: Use Node.js 22.x
       uses: actions/setup-node@v7
       with:
-        node-version: 18.x
+        node-version: 22.x
         cache: 'npm'
     
     - name: Install dependencies
@@ -51,10 +51,10 @@ jobs:
       with:
         fetch-depth: 0
     
-    - name: Use Node.js 18.x
+    - name: Use Node.js 22.x
       uses: actions/setup-node@v7
       with:
-        node-version: 18.x
+        node-version: 22.x
         cache: 'npm'
     
     - name: Install dependencies
@@ -107,10 +107,10 @@ jobs:
     - name: Checkout code
       uses: actions/checkout@v7
     
-    - name: Use Node.js 18.x
+    - name: Use Node.js 22.x
       uses: actions/setup-node@v7
       with:
-        node-version: 18.x
+        node-version: 22.x
         cache: 'npm'
     
     - name: Install dependencies
@@ -140,7 +140,7 @@ jobs:
     
     strategy:
       matrix:
-        node-version: [18.x, 20.x, 22.x]
+        node-version: [20.x, 22.x]
     
     steps:
     - name: Checkout code
@@ -370,10 +370,10 @@ jobs:
     - name: Checkout code
       uses: actions/checkout@v7
     
-    - name: Use Node.js 18.x
+    - name: Use Node.js 22.x
       uses: actions/setup-node@v7
       with:
-        node-version: 18.x
+        node-version: 22.x
         cache: 'npm'
     
     - name: Install dependencies
