@@ -73,7 +73,7 @@ Here's how we intelligently group files and determine required approvals:
 ### Prerequisites
 
 ```bash
-Node.js >= 18.0.0
+Node.js >= 20.0.0
 npm >= 8.0.0
 ```
 
