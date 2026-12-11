@@ -1,7 +1,7 @@
 {
   "name": "pr-approval-finder",
   "version": "8.0.0",
-  "description": "\ud83d\udd0d Analyze GitHub Pull Requests to determine minimum required approvals based on CODEOWNERS files",
+  "description": "🔍 Analyze GitHub Pull Requests to determine minimum required approvals based on CODEOWNERS files",
   "main": "index.js",
   "engines": {
     "node": ">=20.0.0",
@@ -32,7 +32,7 @@
     "vercel:dev": "vercel dev",
     "vercel:deploy": "vercel --prod",
     "sync-version": "node scripts/sync-version.js",
-    "sync-version-manual": "node scripts/sync-version.js && echo '\\n\ud83d\udd27 Manual sync complete. Run git commit to proceed with your changes.'"
+    "sync-version-manual": "node scripts/sync-version.js && echo '\\n🔧 Manual sync complete. Run git commit to proceed with your changes.'"
   },
   "keywords": [
     "github",
@@ -62,9 +62,9 @@
   },
   "homepage": "https://pr-reviewer.aswincloud.com",
   "devDependencies": {
-    "concurrently": "^8.2.2",
+    "concurrently": "^10.1.0",
     "husky": "^9.1.7",
-    "lint-staged": "^16.1.2"
+    "lint-staged": "^17.7.0"
   },
   "dependencies": {
     "axios": "^1.18.1",
