@@ -1,10 +1,10 @@
 {
   "name": "pr-approval-finder",
   "version": "8.0.0",
-  "description": "🔍 Analyze GitHub Pull Requests to determine minimum required approvals based on CODEOWNERS files",
+  "description": "\ud83d\udd0d Analyze GitHub Pull Requests to determine minimum required approvals based on CODEOWNERS files",
   "main": "index.js",
   "engines": {
-    "node": ">=20.0.0",
+    "node": ">=22.12.0",
     "npm": ">=8.0.0"
   },
   "scripts": {
@@ -21,9 +21,9 @@
     "format": "concurrently \"cd client && npm run format\" \"cd server && npm run format\"",
     "format:check": "concurrently \"cd client && npm run format:check\" \"cd server && npm run format:check\"",
     "code:fix": "npm run format && npm run lint:fix",
-    "test": "concurrently \"cd client && npm test -- --watchAll=false\" \"cd server && npm test\"",
+    "test": "concurrently \"cd client && npm test\" \"cd server && npm test\"",
     "test:watch": "concurrently \"cd client && npm run test\" \"cd server && npm run test:watch\"",
-    "test:coverage": "concurrently \"cd client && npm test -- --coverage --watchAll=false\" \"cd server && npm run test -- --coverage\"",
+    "test:coverage": "concurrently \"cd client && npm test -- --coverage\" \"cd server && npm run test -- --coverage\"",
     "pre-commit": "npm run sync-version && npm run format && npm run lint && npm run test",
     "prepare": "husky install",
     "docker:build": "docker build -t pr-approval-finder .",
@@ -32,7 +32,7 @@
     "vercel:dev": "vercel dev",
     "vercel:deploy": "vercel --prod",
     "sync-version": "node scripts/sync-version.js",
-    "sync-version-manual": "node scripts/sync-version.js && echo '\\n🔧 Manual sync complete. Run git commit to proceed with your changes.'"
+    "sync-version-manual": "node scripts/sync-version.js && echo '\\n\ud83d\udd27 Manual sync complete. Run git commit to proceed with your changes.'"
   },
   "keywords": [
     "github",

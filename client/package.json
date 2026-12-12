@@ -10,49 +10,31 @@
     "react-dom": "^18.2.0"
   },
   "scripts": {
-    "start": "react-app-rewired start",
-    "build": "react-app-rewired build",
-    "test": "react-app-rewired test",
-    "eject": "react-scripts eject",
+    "start": "vite",
+    "build": "vite build",
+    "test": "vitest run",
     "lint": "eslint src --ext .js,.jsx",
     "lint:fix": "eslint src --ext .js,.jsx --fix",
     "format": "prettier --write src/",
     "format:check": "prettier --check src/",
     "code:fix": "npm run lint:fix && npm run format",
-    "postinstall": "patch-package"
-  },
-  "browserslist": {
-    "production": [
-      ">0.2%",
-      "not dead",
-      "not op_mini all"
-    ],
-    "development": [
-      "last 1 chrome version",
-      "last 1 firefox version",
-      "last 1 safari version"
-    ]
-  },
-  "proxy": "http://localhost:3001",
-  "overrides": {
-    "nth-check": ">=2.0.1",
-    "postcss": ">=8.4.31",
-    "webpack-dev-server": "^5.2.1",
-    "websocket-driver": ">=0.8.3"
+    "dev": "vite",
+    "preview": "vite preview"
   },
   "devDependencies": {
     "@testing-library/jest-dom": "^6.6.3",
     "@testing-library/react": "^13.3.0",
     "@testing-library/user-event": "^14.6.1",
-    "customize-cra": "^1.0.0",
+    "@vitejs/plugin-react": "^6.3.0",
+    "@vitest/coverage-v8": "^5.1.2",
     "eslint": "^8.57.1",
     "eslint-config-prettier": "^10.1.8",
     "eslint-plugin-prettier": "^5.5.1",
     "eslint-plugin-react": "^7.37.5",
     "eslint-plugin-react-hooks": "^5.2.0",
-    "patch-package": "^8.0.1",
+    "jsdom": "^31.0.1",
     "prettier": "^3.9.6",
-    "react-app-rewired": "^2.2.1",
-    "react-scripts": "^5.0.1"
+    "vite": "^8.4.0",
+    "vitest": "^5.1.2"
   }
 }

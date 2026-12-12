@@ -64,7 +64,7 @@ jobs:
         
         if [ "$CLIENT_TESTS" -gt 0 ]; then
           echo "🏃 Running client tests..."
-          cd client && npm test -- --watchAll=false --passWithNoTests
+          cd client && npm test -- --passWithNoTests
           cd ..
         fi
         

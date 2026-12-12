@@ -9,7 +9,7 @@ on:
                            # "all-checks-complete" gate is satisfied on the queued commit
 
 env:
-  NODE_VERSION_MATRIX: '[20.x, 22.x]'
+  NODE_VERSION_MATRIX: '[22.x, 24.x]'
 
 jobs:
   # Basic quality checks
@@ -140,7 +140,7 @@ jobs:
     
     strategy:
       matrix:
-        node-version: [20.x, 22.x]
+        node-version: [22.x, 24.x]
     
     steps:
     - name: Checkout code
@@ -180,7 +180,7 @@ jobs:
         
         if [ "$CLIENT_TESTS" -gt 0 ]; then
           echo "🏃 Running client tests..."
-          cd client && npm test -- --watchAll=false --passWithNoTests
+          cd client && npm test -- --passWithNoTests
           cd ..
         fi
         
