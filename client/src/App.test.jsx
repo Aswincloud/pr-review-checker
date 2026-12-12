@@ -1,19 +1,23 @@
 import React from 'react';
 import { render, screen, fireEvent, waitFor } from '@testing-library/react';
-import '@testing-library/jest-dom';
+import '@testing-library/jest-dom/vitest';
+import { vi } from 'vitest';
+import axios from 'axios';
 import App from './App';
 
-// Mock axios to prevent actual API calls during tests
-jest.mock('axios', () => ({
-  post: jest.fn(),
-}));
+// Mock axios to prevent actual API calls during tests. App uses the default
+// export (axios.post / axios.get), so the mock must provide `default`.
+vi.mock('axios', () => {
+  const mock = { post: vi.fn(), get: vi.fn() };
+  return { default: mock, ...mock };
+});
 
 describe('App Component', () => {
   beforeEach(() => {
     // Clear localStorage before each test
     localStorage.clear();
     // Reset all mocks
-    jest.clearAllMocks();
+    vi.clearAllMocks();
   });
 
   test('renders main heading', () => {
@@ -80,7 +84,6 @@ describe('App Component', () => {
   });
 
   test('submit button shows loading state when clicked', async () => {
-    const axios = require('axios');
     // Mock axios to return a promise that doesn't resolve immediately
     axios.post.mockImplementation(() => new Promise(() => {}));
 

@@ -10,10 +10,12 @@ COPY package*.json ./
 COPY client/package*.json ./client/
 COPY server/package*.json ./server/
 
-# Install dependencies
-RUN npm ci --only=production && \
-    cd client && npm ci --only=production && \
-    cd ../server && npm ci --only=production
+# Install dependencies (root: no scripts, husky is a git hook, not for images).
+# The client needs its devDependencies (Vite) to
+# build; only the built files reach the production image.
+RUN npm ci --omit=dev --ignore-scripts && \
+    cd client && npm ci && \
+    cd ../server && npm ci --omit=dev
 
 # Copy source code
 COPY . .
@@ -37,7 +39,7 @@ COPY --from=builder --chown=nextjs:nodejs /app/server ./server
 COPY --from=builder --chown=nextjs:nodejs /app/package*.json ./
 
 # Install only production dependencies
-RUN npm ci --only=production && npm cache clean --force
+RUN npm ci --omit=dev --ignore-scripts && npm cache clean --force
 
 # Create necessary directories
 RUN mkdir -p /app/logs && chown -R nextjs:nodejs /app/logs

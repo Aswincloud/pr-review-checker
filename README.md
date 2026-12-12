@@ -223,7 +223,7 @@ PORT=3001
 NODE_ENV=production
 
 # Client configuration
-REACT_APP_API_URL=http://localhost:3001
+# API calls go to /api; the Vite dev server proxies them to http://localhost:3001
 ```
 
 </details>

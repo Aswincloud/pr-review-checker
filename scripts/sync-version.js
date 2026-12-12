@@ -49,8 +49,8 @@ const filesToUpdate = [
     file: 'vercel.json',
     updateFn: (content) => {
       return content.replace(
-        /"REACT_APP_VERSION": "[\d\.]+"/,
-        `"REACT_APP_VERSION": "${currentVersion}"`
+        /"VITE_APP_VERSION": "[\d\.]+"/,
+        `"VITE_APP_VERSION": "${currentVersion}"`
       );
     }
   },
@@ -77,18 +77,18 @@ const filesToUpdate = [
     updateFn: (content) => {
       // If file is empty or doesn't exist, create basic content
       if (!content || content.trim() === '') {
-        return `# Environment variables for local development\n# This file is updated by the sync-version script\n\nREACT_APP_VERSION=${currentVersion}\n`;
+        return `# Environment variables for local development\n# This file is updated by the sync-version script\n\nVITE_APP_VERSION=${currentVersion}\n`;
       }
       
-      // Create or update the REACT_APP_VERSION line
-      if (content.includes('REACT_APP_VERSION=')) {
+      // Create or update the VITE_APP_VERSION line
+      if (content.includes('VITE_APP_VERSION=')) {
         return content.replace(
-          /REACT_APP_VERSION=[\d\.]+/,
-          `REACT_APP_VERSION=${currentVersion}`
+          /VITE_APP_VERSION=[\d\.]+/,
+          `VITE_APP_VERSION=${currentVersion}`
         );
       } else {
         // Add the variable if it doesn't exist
-        return content.trim() + '\n' + `REACT_APP_VERSION=${currentVersion}\n`;
+        return content.trim() + '\n' + `VITE_APP_VERSION=${currentVersion}\n`;
       }
     }
   },
