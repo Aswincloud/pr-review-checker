@@ -191,8 +191,6 @@ function App() {
   };
 
   const getMlPredictions = async (files, repoInfo) => {
-    // eslint-disable-next-line no-console
-    console.log('🚀 DEBUG: getMlPredictions called with:', { files, repoInfo });
     try {
       const response = await axios.post('/api/ml/predict', {
         files,
@@ -202,17 +200,8 @@ function App() {
         token: githubToken,
       });
 
-      // eslint-disable-next-line no-console
-      console.log('✅ DEBUG: ML prediction response:', response.data);
-      // eslint-disable-next-line no-console
-      console.log('📊 DEBUG: Prediction object:', response.data.prediction);
-      // eslint-disable-next-line no-console
-      console.log('👥 DEBUG: Individual predictions:', response.data.prediction?.predictions || []);
-
       return response.data.prediction; // Return the prediction object
     } catch (error) {
-      // eslint-disable-next-line no-console
-      console.log('❌ DEBUG: ML prediction error:', error.response?.data || error.message);
       return null;
     }
   };
@@ -689,11 +678,35 @@ function App() {
     });
   };
 
+  // Constant for members without ML predictions to avoid magic numbers
+  const NO_PREDICTION_SORT_VALUE = -1;
+
+  // Sort team members by their general ML approval likelihood (highest first).
+  // getGeneralMLApprovalChance turns a prediction's `confidence` (0-1) into
+  // { percentage }, the same value the reviewer badges show.
+  const sortTeamMembersByLikelihood = members => {
+    if (!members || members.length === 0) return [];
+    return members
+      .map(member => {
+        const username = member.login || member.username;
+        const approvalResult = getGeneralMLApprovalChance(username);
+        return {
+          ...member,
+          approvalResult,
+          sortKey: approvalResult ? approvalResult.percentage : NO_PREDICTION_SORT_VALUE,
+        };
+      })
+      .sort((a, b) => b.sortKey - a.sortKey);
+  };
+
   const renderTeamCard = (team, isApproved = false, approvedMembers = []) => {
     const teamKey = team.slug || team.username;
     const isExpanded = expandedTeams.has(teamKey);
     const memberCount = team.members ? team.members.length : team.memberCount || 0;
     const approvedCount = approvedMembers.length;
+
+    // Sort team members by likelihood percentage for optimal display
+    const sortedTeamMembers = sortTeamMembersByLikelihood(team.members);
 
     return (
       <div
@@ -733,24 +746,20 @@ function App() {
           {isApproved && <div className='approval-badge'>✅</div>}
         </div>
 
-        {isExpanded && team.members && team.members.length > 0 && (
+        {isExpanded && sortedTeamMembers.length > 0 && (
           <div className='team-members'>
             <div className='team-members-title'>Team Members:</div>
             <div className='team-members-grid'>
-              {team.members.map(member => {
-                // Extract actual GitHub username from member object
-                const memberUsername = member.login || member.username;
-                const memberApproved = approvedMembers.includes(memberUsername);
-                // Debug: console.log('Team member:', memberUsername);
-                const approvalResult = getGeneralMLApprovalChance(memberUsername);
+              {sortedTeamMembers.map(member => {
+                // Extract username from member object (consistent with our optimization)
+                const username = member.login || member.username;
+                const { approvalResult } = member;
+                const memberApproved = approvedMembers.includes(username);
                 return (
-                  <div
-                    key={memberUsername}
-                    className={`team-member ${memberApproved ? 'approved' : ''}`}
-                  >
+                  <div key={username} className={`team-member ${memberApproved ? 'approved' : ''}`}>
                     <div className='member-avatar'>
                       {member.avatar_url ? (
-                        <img src={member.avatar_url} alt={memberUsername} />
+                        <img src={member.avatar_url} alt={username} />
                       ) : (
                         <div className='avatar-placeholder'>👤</div>
                       )}
@@ -758,7 +767,7 @@ function App() {
                     <div className='member-info'>
                       <div className='member-name'>{member.name}</div>
                       <div className='member-username'>
-                        @{memberUsername}
+                        @{username}
                         {(() => {
                           if (!approvalResult) return null;
 
@@ -811,7 +820,7 @@ function App() {
           </div>
         )}
 
-        {isExpanded && (!team.members || team.members.length === 0) && (
+        {isExpanded && sortedTeamMembers.length === 0 && (
           <div className='team-members'>
             <div className='team-members-empty'>
               {result?.teamsConfigured
