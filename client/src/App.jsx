@@ -35,7 +35,6 @@ function App() {
   const [generalPredictions, setGeneralPredictions] = useState(null);
   const [mlModelStats, setMlModelStats] = useState(null);
   const [isFirstTimeUser, setIsFirstTimeUser] = useState(false);
-  const [showDomainDeprecationBanner, setShowDomainDeprecationBanner] = useState(false);
 
   // Debug: Show current state
   // console.log('🔄 App render - Current state:', {
@@ -93,7 +92,6 @@ function App() {
       if (showApprovalsInfoModal && !event.target.closest('.approvals-info-modal-content')) {
         setShowApprovalsInfoModal(false);
       }
-      // Banner doesn't close on outside click - removed domain deprecation notice click handling
     };
 
     if (
@@ -119,16 +117,6 @@ function App() {
     const hasSeenInfoModal = localStorage.getItem('hasSeenInfoModal');
     if (!hasSeenInfoModal) {
       setIsFirstTimeUser(true);
-    }
-  }, []);
-
-  // Check if user is visiting from the old domain
-  useEffect(() => {
-    const currentDomain = window.location.hostname;
-    const isOldDomain = currentDomain === 'pr-reviewer.aswincloud.com';
-
-    if (isOldDomain) {
-      setShowDomainDeprecationBanner(true);
     }
   }, []);
 
@@ -375,11 +363,6 @@ function App() {
 
       // Wait for both the progress simulation and API call to complete
       const [, response] = await Promise.all([progressPromise, apiPromise]);
-
-      // Check for domain deprecation headers from server
-      if (response.headers['x-domain-deprecation'] === 'true') {
-        setShowDomainDeprecationBanner(true);
-      }
 
       // console.log('✅ API response received:', response.data);
       setResult(response.data);
@@ -1452,43 +1435,6 @@ function App() {
     }
   }, [showDeveloperModal, showApprovalsInfoModal]);
 
-  const renderDomainDeprecationBanner = () => {
-    if (!showDomainDeprecationBanner) return null;
-
-    const handleDismiss = () => {
-      // Don't store in localStorage - banner will show again on next refresh
-      setShowDomainDeprecationBanner(false);
-    };
-
-    const handleRedirect = () => {
-      localStorage.setItem('hasSeenDeprecationNotice', 'true');
-      window.location.href = `https://pr-reviewer.aswincloud.com${window.location.pathname}${window.location.search}`;
-    };
-
-    return (
-      <div className='domain-deprecation-banner'>
-        <div className='banner-content'>
-          <div className='banner-message'>
-            <span className='banner-icon'>🚨</span>
-            <div className='banner-text'>
-              <strong>Domain Migration Notice:</strong> This domain (pr-reviewer.aswincloud.com)
-              will be inactive after <strong>November 2025</strong>. Please update your bookmarks to{' '}
-              <strong>pr-reviewer.aswincloud.com</strong>
-            </div>
-          </div>
-          <div className='banner-actions'>
-            <button className='banner-btn primary' onClick={handleRedirect} type='button'>
-              🚀 Switch to New Domain
-            </button>
-            <button className='banner-btn secondary' onClick={handleDismiss} type='button'>
-              ✕ Dismiss
-            </button>
-          </div>
-        </div>
-      </div>
-    );
-  };
-
   const renderDeveloperModal = () => {
     if (!showDeveloperModal) return null;
 
@@ -1620,7 +1566,6 @@ function App() {
 
   return (
     <div className={`App theme-${currentTheme}`}>
-      {renderDomainDeprecationBanner()}
       <header className='App-header'>
         <div className='header-content'>
           <div>
