@@ -8,6 +8,12 @@ on:
   merge_group: {}          # run in the merge queue so the required
                            # "all-checks-complete" gate is satisfied on the queued commit
 
+# Read-only token for every job: nothing here writes through GITHUB_TOKEN
+# (pr-checks only reads team memberships). Explicit, so the workflow keeps
+# working once the org default token becomes read-only.
+permissions:
+  contents: read
+
 env:
   NODE_VERSION_MATRIX: '[22.x, 24.x]'
 
